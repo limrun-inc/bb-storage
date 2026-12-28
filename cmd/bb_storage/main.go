@@ -200,8 +200,10 @@ func main() {
 							configuration.MaximumMessageSizeBytes,
 						),
 					)
+					// The published stub takes a *grpc.Server; only the Bazel
+					// build patches it to accept a grpc.ServiceRegistrar.
 					bytestream.RegisterByteStreamServer(
-						s,
+						s.(*grpc.Server),
 						grpcservers.NewByteStreamServer(
 							contentAddressableStorage,
 							1<<16,
